@@ -10,15 +10,37 @@
 - **Interaction Model:** Chat-based interface with quick-suggestion chips.
 - **State Management:** Simple React state with a Mock Backend service to simulate Natalie's personality and responses.
 - **Design Language:** Soft colors, organic shapes, "cottagecore" / "minimalist kitchen" aesthetic.
+- **Workflow:** GitHub-centric. All tasks tracked as Issues, all changes submitted via Pull Requests.
 
 **Tech Stack:**
 - **Framework:** Vite + React + TypeScript
 - **Styling:** Tailwind CSS
 - **Animation:** @rive-app/canvas
 - **Icons:** Lucide React
+- **Version Control:** Git + GitHub
 - **Deployment:** Static host (Vercel/Netlify compatible)
 
 ---
+
+## Team Workflow
+
+The team operates in an autonomous cycle managed by the Orchestrator:
+
+1. **PM (Product Manager)**: 
+   - Reviews the `PLAN.md`.
+   - Creates a **GitHub Issue** for the next high-priority task with detailed acceptance criteria.
+   - Assigns the task to the FEE.
+2. **FEE (Front End Engineer)**: 
+   - Checks assigned Issues.
+   - Creates a feature branch (`feat/...` or `fix/...`).
+   - Implements the task using TDD.
+   - Opens a **Pull Request (PR)** with a description of changes and a test plan.
+3. **QAE (QA Engineer)**: 
+   - Reviews the PR.
+   - Tests the implementation (locally or via preview).
+   - Approves the PR or creates a **GitHub Issue** for bugs found.
+4. **Merge**: Once approved by QAE, the PR is merged into `main`.
+
 
 ## Phase 0: Prototype Roadmap
 
