@@ -1,14 +1,18 @@
 # Implementation TODO
 
 ## Priority 1: Project Foundation & Visual Identity
-- [ ] **Initialize Project Structure**
+- [x] **Initialize Project Structure**
     - Set up the frontend framework (e.g., React/Next.js or similar).
     - Configure basic folder structure (components, hooks, styles, data).
     - *Acceptance Criteria:* Project compiles and runs; folder structure is organized.
 - [x] **Define Design System**
-    - Create a global CSS/Theme file with the "calm" palette (pastels, earth tones, soft whites).
+    - Create a global CSS/Theme file with the \"calm\" palette (pastels, earth tones, soft whites).
     - Select and implement elegant, readable typography (serif for headings, clean sans-serif for instructions).
     - *Acceptance Criteria:* Theme constants are defined and applied to a test page.
+- [x] **Integrate Rive Avatar**
+    - Install @rive-app/canvas.
+    - Create Avatar component and render a placeholder animation.
+    - *Acceptance Criteria:* Avatar is visible in the App header.
 
 ## Priority 2: Core Recipe Experience
 - [ ] **Develop Static Recipe Data Model**

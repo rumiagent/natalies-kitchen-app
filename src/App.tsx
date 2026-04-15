@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { DesignSystemTest } from './components/DesignSystemTest';
 import Avatar from './components/Avatar';
 import ChatBubble from './components/ChatBubble';
@@ -7,10 +7,10 @@ function App() {
   const [avatarState, setAvatarState] = useState<'idle' | 'listening' | 'talking'>('idle');
   
   const mockMessages = [
-    { message: "Hello Natalie! I'm feeling a bit stressed today.", sender: 'user', timestamp: '10:00 AM' },
-    { message: "I'm sorry to hear that. Let's take a deep breath together. Would you like a calming tea recipe or a short story?", sender: 'natalie', timestamp: '10:01 AM' },
-    { message: "A tea recipe sounds lovely.", sender: 'user', timestamp: '10:02 AM' },
-    { message: "Wonderful choice. I recommend a warm Chamomile and Honey infusion. It's like a hug in a mug.", sender: 'natalie', timestamp: '10:03 AM' },
+    { message: "Hello Natalie! I'm feeling a bit stressed today.", sender: 'user' as const, timestamp: '10:00 AM' },
+    { message: "I'm sorry to hear that. Let's take a deep breath together. Would you like a calming tea recipe or a short story?", sender: 'natalie' as const, timestamp: '10:01 AM' },
+    { message: "A tea recipe sounds lovely.", sender: 'user' as const, timestamp: '10:02 AM' },
+    { message: "Wonderful choice. I recommend a warm Chamomile and Honey infusion. It's like a hug in a mug.", sender: 'natalie' as const, timestamp: '10:03 AM' },
   ];
 
   return (
