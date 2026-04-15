@@ -2,16 +2,23 @@ import { useState } from 'react';
 import { DesignSystemTest } from './components/DesignSystemTest';
 import Avatar from './components/Avatar';
 import ChatBubble from './components/ChatBubble';
+import SuggestionChips from './components/SuggestionChips';
 
 function App() {
   const [avatarState, setAvatarState] = useState<'idle' | 'listening' | 'talking'>('idle');
   
-  const mockMessages = [
+  const [messages, setMessages] = useState([
     { message: "Hello Natalie! I'm feeling a bit stressed today.", sender: 'user' as const, timestamp: '10:00 AM' },
     { message: "I'm sorry to hear that. Let's take a deep breath together. Would you like a calming tea recipe or a short story?", sender: 'natalie' as const, timestamp: '10:01 AM' },
     { message: "A tea recipe sounds lovely.", sender: 'user' as const, timestamp: '10:02 AM' },
     { message: "Wonderful choice. I recommend a warm Chamomile and Honey infusion. It's like a hug in a mug.", sender: 'natalie' as const, timestamp: '10:03 AM' },
-  ];
+  ]);
+
+  const handleChipClick = (text: string) => {
+    const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    setMessages(prev => [...prev, { message: text, sender: 'user', timestamp: now }]);
+    console.log(`Suggestion clicked: ${text}`);
+  };
 
   return (
     <main className="min-h-screen bg-background">
@@ -61,8 +68,12 @@ function App() {
 
       <section className="max-w-2xl mx-auto py-12 px-6">
         <h3 className="text-2xl font-heading font-semibold text-text mb-8 text-center">Conversation with Natalie</h3>
+        <SuggestionChips 
+          suggestions={["Tell me a recipe", "I need to relax", "Kitchen decor tips"]} 
+          onChipClick={handleChipClick} 
+        />
         <div className="flex flex-col mb-20">
-          {mockMessages.map((msg, i) => (
+          {messages.map((msg, i) => (
             <ChatBubble key={i} {...msg} />
           ))}
         </div>
