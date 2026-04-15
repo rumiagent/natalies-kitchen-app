@@ -1,9 +1,17 @@
 import React, { useState } from 'react';
 import { DesignSystemTest } from './components/DesignSystemTest';
 import Avatar from './components/Avatar';
+import ChatBubble from './components/ChatBubble';
 
 function App() {
   const [avatarState, setAvatarState] = useState<'idle' | 'listening' | 'talking'>('idle');
+  
+  const mockMessages = [
+    { message: "Hello Natalie! I'm feeling a bit stressed today.", sender: 'user', timestamp: '10:00 AM' },
+    { message: "I'm sorry to hear that. Let's take a deep breath together. Would you like a calming tea recipe or a short story?", sender: 'natalie', timestamp: '10:01 AM' },
+    { message: "A tea recipe sounds lovely.", sender: 'user', timestamp: '10:02 AM' },
+    { message: "Wonderful choice. I recommend a warm Chamomile and Honey infusion. It's like a hug in a mug.", sender: 'natalie', timestamp: '10:03 AM' },
+  ];
 
   return (
     <main className="min-h-screen bg-background">
@@ -50,6 +58,15 @@ function App() {
           Explore Recipes
         </button>
       </header>
+
+      <section className="max-w-2xl mx-auto py-12 px-6">
+        <h3 className="text-2xl font-heading font-semibold text-text mb-8 text-center">Conversation with Natalie</h3>
+        <div className="flex flex-col mb-20">
+          {mockMessages.map((msg, i) => (
+            <ChatBubble key={i} {...msg} />
+          ))}
+        </div>
+      </section>
 
       <section className="max-w-6xl mx-auto py-12 px-6">
         <h3 className="text-2xl font-heading font-semibold text-text mb-8 text-center">Design System Verification</h3>
