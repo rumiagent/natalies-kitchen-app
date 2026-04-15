@@ -1,6 +1,10 @@
+import React, { useState } from 'react';
 import { DesignSystemTest } from './components/DesignSystemTest';
+import Avatar from './components/Avatar';
 
 function App() {
+  const [avatarState, setAvatarState] = useState<'idle' | 'listening' | 'talking'>('idle');
+
   return (
     <main className="min-h-screen bg-background">
       <nav className="p-6 flex justify-between items-center">
@@ -12,8 +16,31 @@ function App() {
         </div>
       </nav>
       
-      <header className="max-w-4xl mx-auto text-center py-20 px-6">
-        <h2 className="text-5xl font-heading font-bold text-text mb-6">
+      <header className="max-w-4xl mx-auto text-center py-20 px-6 flex flex-col items-center">
+        <Avatar state={avatarState} />
+        
+        <div className="flex gap-4 mt-6">
+          <button 
+            onClick={() => setAvatarState('idle')} 
+            className={`px-4 py-2 rounded-full text-xs font-body ${avatarState === 'idle' ? 'bg-primary text-background' : 'bg-gray-200 text-gray-600'}`}
+          >
+            Idle
+          </button>
+          <button 
+            onClick={() => setAvatarState('listening')} 
+            className={`px-4 py-2 rounded-full text-xs font-body ${avatarState === 'listening' ? 'bg-primary text-background' : 'bg-gray-200 text-gray-600'}`}
+          >
+            Listening
+          </button>
+          <button 
+            onClick={() => setAvatarState('talking')} 
+            className={`px-4 py-2 rounded-full text-xs font-body ${avatarState === 'talking' ? 'bg-primary text-background' : 'bg-gray-200 text-gray-600'}`}
+          >
+            Talking
+          </button>
+        </div>
+
+        <h2 className="text-5xl font-heading font-bold text-text mb-6 mt-10">
           Cooking with Calm
         </h2>
         <p className="text-xl font-body text-text/80 mb-10 max-w-2xl mx-auto">
